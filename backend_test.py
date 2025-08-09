@@ -222,7 +222,8 @@ class HealthyEatingBlogAPITester:
             "Create New Blog Post",
             "POST",
             "api/blog-posts",
-            200  # FastAPI typically returns 200 for successful POST, not 201
+            200,  # FastAPI typically returns 200 for successful POST, not 201
+            data=new_post_data
         )
         
         if success and isinstance(response, dict):
