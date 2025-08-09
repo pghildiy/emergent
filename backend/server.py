@@ -179,7 +179,7 @@ async def search_blog_posts(query: str):
         "$or": [
             {"title": {"$regex": query, "$options": "i"}},
             {"content": {"$regex": query, "$options": "i"}},
-            {"tags": {"$in": [{"$regex": query, "$options": "i"}]}}
+            {"tags": {"$regex": query, "$options": "i"}}
         ]
     }))
     for post in posts:
